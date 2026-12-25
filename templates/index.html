@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSmart AI — Curated E-Commerce Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --ink: #0f172a;
+            --slate: #475569;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #3730a3;
+            --accent-hover: #312e81;
+            --accent-soft: #eef2ff;
+            --star: #d97706;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Announcement Bar */
+        .top-strip {
+            background: var(--ink);
+            color: #e2e8f0;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            padding: 8px 0;
+            text-align: center;
+        }
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.12rem;
+            letter-spacing: -0.03em;
+            color: var(--ink) !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--accent);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+        .nav-link {
+            color: var(--slate) !important;
+            font-size: 0.89rem;
+            font-weight: 500;
+            padding: 6px 14px !important;
+            border-radius: 6px;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+        .nav-link:hover, .nav-item.active .nav-link {
+            color: var(--ink) !important;
+            background: #f1f5f9;
+        }
+        /* Buttons */
+        .btn-primary-pro {
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 9px 20px;
+            transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-primary-pro:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(55, 48, 163, 0.22);
+        }
+        .btn-outline-pro {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 9px 18px;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .btn-outline-pro:hover {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+            color: var(--ink);
+        }
+        /* Hero Section */
+        .hero-section {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(55, 48, 163, 0.08), transparent 40%),
+                radial-gradient(circle at 15% 80%, rgba(15, 23, 42, 0.05), transparent 45%),
+                var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 72px 0 60px;
+        }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .hero-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+        .hero-subtitle {
+            color: var(--slate);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 560px;
+            margin: 0 auto 28px;
+        }
+        .trust-strip {
+            margin-top: 44px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 36px;
+        }
+        .trust-item strong {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+        .trust-item span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        /* Section Header */
+        .section-heading {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+        }
+        .section-sub {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        /* Product Cards */
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #cbd5e1;
+            box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.1);
+        }
+        .product-img-wrap {
+            background: #f1f5f9;
+            height: 215px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            overflow: hidden;
+        }
+        .product-img-wrap img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.25s ease;
+        }
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.04);
+        }
+        .product-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .brand-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        .product-title {
+            font-size: 0.93rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+            min-height: 42px;
+            margin-bottom: 10px;
+        }
+        .rating-row {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .rating-row .star-icon {
+            color: var(--star);
+        }
+        .price-tag {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+        /* Footer */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            margin-top: 72px;
+            padding: 48px 0 28px;
+            color: var(--slate);
+            font-size: 0.86rem;
+        }
+        footer h6 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+        footer a {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 6px;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-strip">
+    AI-Powered Product Discovery — Live TF-IDF Similarity &amp; Rotating Trending Picks
+</div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <span class="brand-mark"><i class="fas fa-layer-group"></i></span>
+            ShopSmart AI
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item active"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/products">Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="/main">AI Search</a></li>
+            </ul>
+            <div class="d-flex align-items-center" style="gap: 8px;">
+                <a href="#" class="btn btn-outline-pro btn-sm" data-toggle="modal" data-target="#signinModal">Sign in</a>
+                <a href="#" class="btn btn-primary-pro btn-sm" data-toggle="modal" data-target="#signupModal">Get started</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="hero-eyebrow"><i class="fas fa-sparkles"></i> Smart Recommendation Engine</div>
+        <h1 class="hero-title">Discover products matched<br>to what you actually want.</h1>
+        <p class="hero-subtitle">Browse top-rated trending items or search any product to instantly surface similar alternatives powered by TF-IDF vectorization and cosine similarity.</p>
+        <div class="d-flex justify-content-center flex-wrap" style="gap: 12px;">
+            <a href="/main" class="btn btn-primary-pro"><i class="fas fa-search mr-2"></i>Explore recommendations</a>
+            <a href="/products" class="btn btn-outline-pro">Browse full catalog <i class="fas fa-arrow-right ml-2"></i></a>
+        </div>
+
+        <div class="trust-strip">
+            <div class="trust-item">
+                <strong>4,041+</strong>
+                <span>Unique products indexed</span>
+            </div>
+            <div class="trust-item">
+                <strong>TF-IDF</strong>
+                <span>Content-based matching</span>
+            </div>
+            <div class="trust-item">
+                <strong>Live</strong>
+                <span>Rotating trending picks</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if signup_message %}
+<div class="container mt-4">
+    <div class="alert alert-success border-0 shadow-sm text-center" style="border-radius: 10px; font-weight: 500;">
+        <i class="fas fa-check-circle mr-2"></i>{{ signup_message }}
+    </div>
+</div>
+{% endif %}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap" style="gap: 12px;">
+        <div>
+            <h2 class="section-heading mb-1">Trending Products</h2>
+            <p class="section-sub mb-0">Refreshes dynamically from our highest-rated catalog items</p>
+        </div>
+        <a href="/products" class="btn btn-outline-pro btn-sm">View all products <i class="fas fa-chevron-right ml-1"></i></a>
+    </div>
+
+    <div class="row">
+        {% for index, product in trending_products.iterrows() %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <img src="{{ product['DisplayImage'] }}"
+                         onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
+                         alt="{{ product['Name'] }}">
+                </div>
+                <div class="product-body">
+                    <div class="brand-eyebrow">{{ product['Brand'] or 'Featured' }}</div>
+                    <div class="product-title">{{ truncate(product['Name'], 46) }}</div>
+                    <div class="rating-row">
+                        <i class="fas fa-star star-icon"></i>
+                        <strong class="text-dark">{{ product['Rating'] }}</strong>
+                        <span>({{ product['ReviewCount'] }} reviews)</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top" style="border-color: #f1f5f9 !important;">
+                        <span class="price-tag">${{ product['DisplayPrice'] }}</span>
+                        <button type="button" class="btn btn-outline-pro btn-sm py-1 px-3" data-toggle="modal" data-target="#productModal{{ index }}">
+                            Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="productModal{{ index }}" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+                    <div class="modal-header border-bottom">
+                        <h6 class="modal-title font-weight-bold mb-0">{{ product['Name'] }}</h6>
+                        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-5 text-center mb-3 mb-md-0">
+                                <div class="p-3 rounded" style="background: #f8fafc;">
+                                    <img src="{{ product['DisplayImage'] }}"
+                                         onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
+                                         class="img-fluid" style="max-height: 190px; object-fit: contain;" alt="{{ product['Name'] }}">
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="brand-eyebrow mb-2">{{ product['Brand'] or 'Featured' }}</div>
+                                <p class="small text-muted mb-2">Rating: <strong class="text-dark"><i class="fas fa-star" style="color: var(--star);"></i> {{ product['Rating'] }}</strong></p>
+                                <p class="small text-muted mb-3">Reviews: <strong class="text-dark">{{ product['ReviewCount'] }} verified</strong></p>
+                                <div class="h4 font-weight-bold mb-0">${{ product['DisplayPrice'] }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light" style="border-radius: 0 0 14px 14px;">
+                        <button type="button" class="btn btn-outline-pro btn-sm" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary-pro btn-sm"><i class="fas fa-shopping-bag mr-1"></i>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div class="modal fade" id="signupModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+            <div class="modal-header border-bottom">
+                <h6 class="modal-title font-weight-bold">Create account</h6>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body p-4">
+                <form action="/signup" method="post">
+                    <div class="form-group">
+                        <label class="small font-weight-bold text-muted">Username</label>
+                        <input type="text" class="form-control form-control-sm" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="small font-weight-bold text-muted">Email</label>
+                        <input type="email" class="form-control form-control-sm" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="small font-weight-bold text-muted">Password</label>
+                        <input type="password" class="form-control form-control-sm" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary-pro btn-sm btn-block mt-3">Create account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sign In Modal -->
+<div class="modal fade" id="signinModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+            <div class="modal-header border-bottom">
+                <h6 class="modal-title font-weight-bold">Sign in</h6>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body p-4">
+                <form action="/signin" method="post">
+                    <div class="form-group">
+                        <label class="small font-weight-bold text-muted">Username</label>
+                        <input type="text" class="form-control form-control-sm" name="signinUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="small font-weight-bold text-muted">Password</label>
+                        <input type="password" class="form-control form-control-sm" name="signinPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary-pro btn-sm btn-block mt-3">Sign in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mb-4 mb-md-0">
+                <div class="d-flex align-items-center mb-2" style="gap: 8px;">
+                    <span class="brand-mark"><i class="fas fa-layer-group"></i></span>
+                    <strong style="color: var(--ink); font-size: 1rem;">ShopSmart AI</strong>
+                </div>
+                <p class="text-muted small mb-0" style="max-width: 320px;">E-commerce product discovery powered by Python, Flask, scikit-learn TF-IDF, and cosine similarity.</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h6>Explore</h6>
+                <a href="/">Home</a>
+                <a href="/products">All Products</a>
+                <a href="/main">AI Recommendations</a>
+            </div>
+            <div class="col-md-4 col-6">
+                <h6>Account</h6>
+                <a href="#" data-toggle="modal" data-target="#signinModal">Sign in</a>
+                <a href="#" data-toggle="modal" data-target="#signupModal">Create account</a>
+            </div>
+        </div>
+        <div class="border-top mt-4 pt-3 text-center small text-muted">
+            © 2026 ShopSmart AI — E-Commerce Recommendation System
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
