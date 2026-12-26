@@ -88,22 +88,30 @@
             padding: 0 18px;
             font-size: 0.85rem;
             font-weight: 600;
+            transition: background 0.15s ease;
+        }
+        .header-search button:hover {
+            background: #1254b5;
         }
         .sub-nav {
             background: var(--surface);
             border-bottom: 1px solid var(--border);
-            padding: 8px 0;
+            padding: 10px 0 8px;
             margin-bottom: 24px;
         }
         .sub-nav a {
-            font-size: 0.83rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            color: #374151;
-            margin-right: 18px;
+            color: #4b5563;
+            margin-right: 22px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
             text-decoration: none;
+            transition: color 0.15s ease, border-color 0.15s ease;
         }
         .sub-nav a:hover, .sub-nav a.active {
             color: var(--brand-blue);
+            border-bottom-color: var(--brand-blue);
         }
         .section-bar {
             display: flex;
@@ -121,31 +129,37 @@
         .deal-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 14px;
             padding: 14px;
             height: 100%;
             display: flex;
             flex-direction: column;
-            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
         }
         .deal-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+            transform: translateY(-4px);
+            border-color: #cbd5e1;
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
         }
         .deal-img-box {
-            background: #f9fafb;
-            border-radius: 8px;
-            height: 180px;
+            background: #f8fafc;
+            border-radius: 10px;
+            height: 185px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 12px;
+            padding: 14px;
             margin-bottom: 12px;
+            overflow: hidden;
         }
         .deal-img-box img {
             max-height: 100%;
             max-width: 100%;
             object-fit: contain;
+            transition: transform 0.25s ease;
+        }
+        .deal-card:hover .deal-img-box img {
+            transform: scale(1.06);
         }
         .deal-brand {
             font-size: 0.68rem;
@@ -161,21 +175,29 @@
             color: var(--ink);
             line-height: 1.35;
             min-height: 38px;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
         .deal-rating {
-            font-size: 0.76rem;
-            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fef9c3;
+            color: #854d0e;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            width: fit-content;
             margin-bottom: 12px;
         }
         .deal-rating i {
-            color: var(--brand-yellow);
+            color: var(--brand-yellow-dark);
         }
         .btn-card-dark {
             background: var(--dark-btn);
             color: #ffffff;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 0.76rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -280,8 +302,8 @@
                 <div class="deal-title">{{ truncate(product['Name'], 46) }}</div>
                 <div class="deal-rating">
                     <i class="fas fa-star"></i>
-                    <strong class="text-dark">{{ product['Rating'] }}</strong>
-                    ({{ product['ReviewCount'] }} reviews)
+                    <span>{{ product['Rating'] }}</span>
+                    <span class="text-muted">({{ product['ReviewCount'] }})</span>
                 </div>
                 <button type="button" class="btn-card-dark" data-toggle="modal" data-target="#productModal{{ index }}">
                     View Details &nbsp;•&nbsp; ${{ product['DisplayPrice'] }}
