@@ -1,36 +1,82 @@
-# PickPulse — AI E-Commerce Product Recommendation System
+<p align="center">
+  <img src="static/images/logo.png" alt="PickPulse Logo" width="180"/>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF%20%7C%20Cosine%20Similarity-F7931E?logo=scikit-learn&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-Data%20Processing-150458?logo=pandas&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-4.5-7952B3?logo=bootstrap&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-Flask--SQLAlchemy-003B57?logo=sqlite&logoColor=white)
+<h1 align="center">PickPulse</h1>
 
-**PickPulse** is a full-stack e-commerce product discovery web application built with **Python**, **Flask**, **pandas**, and **scikit-learn**. It combines dynamic trending product rotation with **Content-Based Filtering (TF-IDF + Cosine Similarity)** to surface relevant products from a cleaned Walmart dataset of **4,041 unique items** (4,090 total rows).
+<p align="center">
+  An AI-powered e-commerce product discovery platform with content-based product recommendations
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white" alt="Flask"/>
+  <img src="https://img.shields.io/badge/scikit--learn-TF--IDF-F7931E?logo=scikit-learn&logoColor=white" alt="scikit-learn"/>
+  <img src="https://img.shields.io/badge/pandas-Data%20Processing-150458?logo=pandas&logoColor=white" alt="pandas"/>
+  <img src="https://img.shields.io/badge/SQLite-Flask--SQLAlchemy-003B57?logo=sqlite&logoColor=white" alt="SQLite"/>
+  <img src="https://img.shields.io/badge/Bootstrap-4.5-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap"/>
+</p>
+
+---
+
+## Overview
+
+**PickPulse** is a full-stack e-commerce product discovery web application built with Python and Flask. It combines a modern storefront with a **Content-Based Recommendation Engine** that uses **TF-IDF vectorization** and **cosine similarity** to surface products similar to a user's selection.
+
+The system is built on a cleaned Walmart product catalog of **4,041 unique items** (4,090 total rows) and demonstrates a complete machine learning workflow: data cleaning, NLP-based feature extraction, model prototyping, and deployment through a web interface.
+
+> **Project Type:** Internship project developed at **Dot Com Infoway Ltd.** (Python AI Team)
+> **Project Title:** Product Recommendation System using ML in Python
+> **Internship Period:** 12 June 2025 to 14 July 2025
+> **Developed by:** Raghul A.
 
 ---
 
 ## Table of Contents
 
-* [Features](#features)
-* [Tech Stack](#tech-stack)
-* [Project Structure](#project-structure)
-* [How the Recommendation Engine Works](#how-the-recommendation-engine-works)
-* [Getting Started](#getting-started)
-* [Application Routes](#application-routes)
-* [Example Product Searches](#example-product-searches)
-* [Data Pipeline (`recommendation_system.ipynb`)](#data-pipeline-recommendation_systemipynb)
-* [Troubleshooting](#troubleshooting)
-* [Future Enhancements](#future-enhancements)
-* [License](#license)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [How the Recommendation Engine Works](#how-the-recommendation-engine-works)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Application Routes](#application-routes)
+- [Data Pipeline](#data-pipeline)
+- [Security Notes](#security-notes)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap](#roadmap)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
 ---
 
-## Features
+## Key Features
 
-* **Modern Retail UI:** Inspired by clean deal-discovery storefronts, featuring an integrated top search bar, electric blue & yellow split hero banner with a featured product image (`static/images/hero-product.png`), **Plus Jakarta Sans** typography, and custom **PickPulse** branding (`static/images/logo.png`).
-* **Dynamic Trending Picks (`/`):** Samples and rotates 8 top-rated products from `data/trending_products.csv` on every page refresh so the storefront stays fresh.
-* **AI Similarity Search (`/main` & `/recommendations`):** Uses TF-IDF vectorization and cosine similarity over cleaned product tags (`Category`, `Brand`, `Description`). Samples from the top $N \times 3$ closest matches to keep repeated searches relevant while adding variety.
-* **One-Click "Find Similar" Modals:** Every product card opens a quick-view details modal with a working **Find Similar** button that posts directly to `/recommendations`.
-* **Paginated Product Catalog (`/products`):** Browse all 4,041 unique products cleanly (24 items per page) with Previous/Next navigation controls.
-* **Reliable Product Images:** Automatically parses Walmart's pipe-separated `ImageURL` strings (taking the first valid `http` URL) and falls back to curated Unsplash product images via `onerror` if any link is missing or broken.
-* **User Accounts:** Working sign-up and sign-in modals backed by SQLite using Flask-SQLAlchemy.
+- **Modern Retail Interface:** Clean storefront with an integrated search bar, a hero banner, **Plus Jakarta Sans** typography, and custom PickPulse branding.
+- **Dynamic Trending Picks (`/`):** Rotates through top-rated products on every page load, keeping the home page fresh without manual curation.
+- **AI Similarity Search (`/main`, `/recommendations`):** Uses TF-IDF vectors and cosine similarity over product tags (Category, Brand, Description). Results are sampled from the top N × 3 closest matches to balance relevance with variety.
+- **One-Click "Find Similar":** Each product card opens a quick-view modal with a Find Similar action that returns related products instantly.
+- **Paginated Catalog (`/products`):** Browse all 4,041 unique products, 24 per page, with Previous/Next navigation.
+- **Resilient Product Imagery:** Parses Walmart's pipe-separated image URLs, uses the first valid link, and falls back to curated images when a link is missing or broken.
+- **User Accounts:** Sign-up and sign-in flows backed by SQLite through Flask-SQLAlchemy.
+
+---
+
+## System Architecture
+
+```
+┌──────────────────────┐        ┌────────────────────────────┐        ┌─────────────────────┐
+│  Browser (Bootstrap) │ HTTP   │  Flask Application (app.py)│        │  data/              │
+│  index.html          │◄──────►│  Routes & Controllers      │◄──────►│  clean_data.csv     │
+│  main.html           │        │  TF-IDF Recommender        │        │  trending_products  │
+└──────────────────────┘        │  SQLAlchemy ORM            │        └─────────────────────┘
+                                └─────────────┬──────────────┘
+                                              │
+                                ┌─────────────▼──────────────┐
+                                │  SQLite (users database)   │
+                                └────────────────────────────┘
+```
 
 ---
 
@@ -38,11 +84,11 @@
 
 | Layer | Technologies |
 | --- | --- |
-| **Backend** | Python 3.12, Flask, Flask-SQLAlchemy (SQLite) |
-| **Machine Learning & NLP** | scikit-learn (`TfidfVectorizer`, `cosine_similarity`), spaCy (`spacy.blank("en")` / `en_core_web_sm`) |
+| **Backend** | Python 3.12, Flask, Flask-SQLAlchemy, SQLite |
+| **Machine Learning & NLP** | scikit-learn (`TfidfVectorizer`, `cosine_similarity`), spaCy |
 | **Data Processing** | pandas |
-| **Frontend** | HTML5, CSS3, Bootstrap 4.5, Font Awesome 5, Google Fonts (`Plus Jakarta Sans`) |
-| **Tooling** | `uv` (dependency & virtual environment management), Jupyter Notebook |
+| **Frontend** | HTML5, CSS3, Bootstrap 4.5, Font Awesome 5, Google Fonts |
+| **Tooling** | `uv` (dependency and environment management), Jupyter Notebook |
 
 ---
 
@@ -50,20 +96,20 @@
 
 ```text
 E-Commerce_Product_MRS_DCi/
-├── app.py                        # Flask server, routes, SQLite models & TF-IDF recommender
-├── recommendation_system.ipynb   # Data cleaning, NLP tag extraction & prototype models
+├── app.py                        # Flask server, routes, SQLAlchemy models, TF-IDF recommender
+├── recommendation_system.ipynb   # Data cleaning, NLP tag extraction, and model prototyping
 ├── pyproject.toml                # Project dependencies (managed by uv)
 ├── uv.lock                       # Locked dependency versions
 ├── data/
-│   ├── clean_data.csv            # Cleaned product catalog (4,090 rows, 4,041 unique names)
-│   └── trending_products.csv     # Top 10 highest-rated products for the home page
+│   ├── clean_data.csv            # Cleaned catalog (4,090 rows, 4,041 unique names)
+│   └── trending_products.csv     # Top-rated products for the home page
 ├── static/
 │   └── images/
 │       ├── logo.png              # PickPulse brand logo
-│       └── hero-product.png      # Featured hero banner image (transparent background)
+│       └── hero-product.png      # Hero banner image (transparent background)
 ├── templates/
-│   ├── index.html                # Home page with hero banner & rotating trending picks
-│   └── main.html                 # AI similarity search & paginated catalog view
+│   ├── index.html                # Home page with hero banner and trending picks
+│   └── main.html                 # AI similarity search and paginated catalog
 └── README.md
 ```
 
@@ -71,74 +117,89 @@ E-Commerce_Product_MRS_DCi/
 
 ## How the Recommendation Engine Works
 
-1. **Rating-Based Trending (`/`):**
+### 1. Rating-Based Trending (`/`)
+- The notebook groups `clean_data.csv` by product, computes the mean rating, and exports the top-rated products to `data/trending_products.csv`.
+- On each request to `/`, the app samples up to 8 products so the home page rotates.
 
-   * Groups `clean_data.csv` by `Name`, `ReviewCount`, `Brand`, and `ImageURL`, computes the mean `Rating`, and exports the top 10 products to `data/trending_products.csv`.
-   * On each request to `/`, `app.py` samples up to 8 products so the home page rotates dynamically.
+### 2. Content-Based Filtering (`/main`, `/recommendations`)
+- **Vectorization:** Each product's `Tags` column is converted into numerical vectors with `TfidfVectorizer(stop_words="english")`.
+- **Similarity:** Pairwise cosine similarity is computed between the selected product and every other item in the catalog.
+- **Ranking and Variety:** Results are sorted by score, the selected product is excluded, and `top_n` items are sampled from the top `top_n × 3` matches.
 
-2. **Content-Based Filtering (`/main` & `/recommendations`):**
+### 3. Notebook Prototypes
+The notebook `recommendation_system.ipynb` also explores:
+- **Collaborative Filtering** using a user-item rating matrix and cosine similarity.
+- **Hybrid Filtering** that combines content-based and collaborative results.
 
-   * **Vectorization:** Converts every product's cleaned `Tags` column into numerical vectors using `TfidfVectorizer(stop_words="english")`.
-   * **Similarity:** Computes pairwise cosine similarity scores between the searched product and all other items in the catalog.
-   * **Ranking & Variety:** Sorts by similarity score, excludes the searched product itself (index `0`), and randomly samples `top_n` items from the top $top\_n \times 3$ closest matches.
-
-3. **Notebook Prototypes (`recommendation_system.ipynb`):**
-
-   * Also includes **Collaborative Filtering** (user-item rating matrix cosine similarity) and **Hybrid Filtering** (combining content-based and collaborative results).
+These are not yet wired into the web application (see [Roadmap](#roadmap)).
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
+- Python **3.12+**
+- [`uv`](https://docs.astral.sh/uv/) package manager
 
-* Python **3.12+**
-* [`uv`](https://docs.astral.sh/uv/) installed on your system
-
-### 1. Clone the repository
-
+### 1. Clone the Repository
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/<your-username>/E-Commerce_Product_MRS_DCi.git
 cd E-Commerce_Product_MRS_DCi
 ```
 
-### 2. Install dependencies
-
+### 2. Install Dependencies
 ```powershell
 uv sync
 ```
 
-*(Optional — only needed if you run the full spaCy model instead of `spacy.blank("en")` in the notebook):*
-
+*(Optional, only if you want the full spaCy model instead of the blank English pipeline used in the notebook:)*
 ```powershell
 uv run python -m spacy download en_core_web_sm
 ```
 
-### 3. Verify static images
+### 3. Verify Static Assets
+Confirm the following files exist:
+- `static/images/logo.png`
+- `static/images/hero-product.png`
 
-Ensure your custom assets are placed in `static/images/`:
+### 4. (Optional) Rebuild the Datasets
+Open `recommendation_system.ipynb` and run all cells to regenerate:
+- `data/clean_data.csv`
+- `data/trending_products.csv`
 
-* `static/images/logo.png` — PickPulse brand logo
-* `static/images/hero-product.png` — Featured shoe image for the hero banner
-
-### 4. (Optional) Regenerate CSV datasets
-
-Open `recommendation_system.ipynb` and run all cells to rebuild:
-
-* `data/clean_data.csv`
-* `data/trending_products.csv`
-
-### 5. Run the Flask server
-
+### 5. Run the Application
 ```powershell
 uv run python app.py
 ```
 
-Open your browser and visit:
+Then open:
+- **Home:** http://127.0.0.1:5000/
+- **AI Search:** http://127.0.0.1:5000/main
+- **Full Catalog:** http://127.0.0.1:5000/products
 
-* **Home:** `http://127.0.0.1:5000/`
-* **AI Search:** `http://127.0.0.1:5000/main`
-* **All Products Catalog:** `http://127.0.0.1:5000/products`
+---
+
+## Usage
+
+1. Open the home page and browse the trending picks, or type a product name in the search bar.
+2. Click any product to open its details modal.
+3. Select **Find Similar** to get a list of related products ranked by content similarity.
+4. Use the **All Products** page to browse the full catalog.
+
+### Example Searches
+Copy any of these exact names into the search bar:
+
+- `Nicole by OPI Nail Lacquer, Next Stop the Bikini Zone A59, .5 fl oz`
+- `R+Co Aircraft Pomade Mousse, 5.6 Oz`
+- `Candle Warmers Etc. Rustic Brown Hurricane Candle Warmer Lantern`
+- `Recovery Complex Anti-Frizz Shine Serum by Bain de Terre for Unisex, 4.2 oz`
+- `Alba Botanica Very Emollient Herbal Healing Body Lotion, 32 oz.`
+- `Alaffia Body Lotion, Vanilla, 32 Oz`
+
+To export all unique product names to a text file:
+```powershell
+uv run python -c "import pandas as pd; df = pd.read_csv('data/clean_data.csv'); df['Name'].drop_duplicates().sort_values().to_csv('all_products.txt', index=False, header=False); print('Saved', df['Name'].nunique(), 'products')"
+```
 
 ---
 
@@ -146,68 +207,74 @@ Open your browser and visit:
 
 | Route | Method | Description |
 | --- | --- | --- |
-| `/` or `/index` | `GET` | Home page with hero banner, integrated search, and rotating trending products |
-| `/main` | `GET` | AI product similarity search page |
-| `/recommendations` | `POST` | Accepts `prod` (exact product name) and `nbr` (count, 1–20); returns TF-IDF matches |
-| `/products` | `GET` | Paginated full catalog (`?page=1`, 24 unique products per page) |
-| `/signup` | `POST` / `GET` | Saves a new user account to SQLite (`Signup` table) |
-| `/signin` | `POST` / `GET` | Records a sign-in entry in SQLite (`Signin` table) |
+| `/` or `/index` | GET | Home page with hero banner, search, and rotating trending products |
+| `/main` | GET | AI product similarity search page |
+| `/recommendations` | POST | Accepts `prod` (exact product name) and `nbr` (1–20); returns TF-IDF matches |
+| `/products` | GET | Paginated catalog (`?page=1`, 24 products per page) |
+| `/signup` | GET, POST | Creates a user account in the `Signup` table |
+| `/signin` | GET, POST | Records a sign-in entry in the `Signin` table |
 
 ---
 
-## Example Product Searches
+## Data Pipeline
 
-Copy and paste any of these exact names into the search bar on `/` or `/main`:
+The notebook `recommendation_system.ipynb` performs the following steps:
 
-* `Nicole by OPI Nail Lacquer, Next Stop the Bikini Zone A59, .5 fl oz`
-* `R+Co Aircraft Pomade Mousse, 5.6 Oz`
-* `Candle Warmers Etc. Rustic Brown Hurricane Candle Warmer Lantern`
-* `Recovery Complex Anti-Frizz Shine Serum by Bain de Terre for Unisex, 4.2 oz`
-* `Alba Botanica Very Emollient Herbal Healing Body Lotion, 32 oz.`
-* `Alaffia Body Lotion, Vanilla, 32 Oz`
-
-To export all 4,041 unique product names to a local text file for easy reference:
-
-```powershell
-uv run python -c "import pandas as pd; df = pd.read_csv('data/clean_data.csv'); df['Name'].drop_duplicates().sort_values().to_csv('all_products.txt', index=False, header=False); print('Saved', df['Name'].nunique(), 'products')"
-```
+1. **Load** the raw TSV dataset and inspect missing values and duplicates.
+2. **Rename** columns (`ID`, `ProdID`, `Rating`, `ReviewCount`, `Category`, `Brand`, `Name`, `ImageURL`, `Description`, `Tags`) and fill missing values.
+3. **Generate IDs** with `pd.factorize()` for collision-free identifiers.
+4. **Extract NLP tags** with spaCy using `nlp.pipe()` in batches, keeping the readable `Category`, `Brand`, and `Description` columns intact.
+5. **Export** cleaned outputs to `data/clean_data.csv` and `data/trending_products.csv`.
 
 ---
 
-## Data Pipeline (`recommendation_system.ipynb`)
+## Security Notes
 
-1. **Load raw TSV dataset** and inspect missing values and duplicates.
-2. **Rename columns** cleanly (`ID`, `ProdID`, `Rating`, `ReviewCount`, `Category`, `Brand`, `Name`, `ImageURL`, `Description`, `Tags`) and fill missing values.
-3. **Generate collision-free IDs** using `pd.factorize()` instead of regex digit extraction.
-4. **Extract NLP tags** using spaCy (`nlp.pipe()` in batches) while keeping the original readable `Category`, `Brand`, and `Description` columns intact.
-5. **Export outputs** to `data/clean_data.csv` and `data/trending_products.csv`.
+This project was built as a learning and portfolio prototype. Before any production use, the following should be addressed:
+
+- Passwords are currently stored without hashing. Hashing with `werkzeug.security` is planned.
+- Sign-in does not yet create a session, so no routes are protected.
+- The app runs in Flask debug mode for development only.
 
 ---
 
 ## Troubleshooting
 
-* **`OSError: [E050] Can't find model 'en_core_web_sm'`**
-  * Run `uv run python -m spacy download en_core_web_sm`, or use `nlp = spacy.blank("en")`.
-* **`AssertionError: View function mapping is overwriting an existing endpoint function: all_products`**
-  * Ensure `@app.route("/products")` / `def all_products():` appears only **once** in `app.py` and above `if __name__ == "__main__":`.
-* **`TemplateSyntaxError: Unexpected end of template`**
-  * Verify `templates/main.html` ends with both closing `{% endif %}` tags, `</div>`, `<footer>`, `<script>` tags, `</body>`, and `</html>`.
-* **Hero or logo image not displaying**
-  * Confirm `static/images/logo.png` and `static/images/hero-product.png` exist in the exact paths listed above.
-* **Missing product images**
-  * Broken or missing Walmart `ImageURL` links automatically fall back to the Unsplash URLs listed in `FALLBACK_IMAGES` inside `app.py`.
+| Problem | Solution |
+| --- | --- |
+| `OSError: [E050] Can't find model 'en_core_web_sm'` | Run `uv run python -m spacy download en_core_web_sm`, or use `nlp = spacy.blank("en")` |
+| `AssertionError: View function mapping is overwriting an existing endpoint function: all_products` | Keep only one `@app.route("/products")` / `def all_products():` in `app.py`, placed above `if __name__ == "__main__":` |
+| `TemplateSyntaxError: Unexpected end of template` | Check that `templates/main.html` closes every `{% if %}` / `{% endif %}`, `<div>`, `<script>`, `<body>`, and `<html>` tag |
+| Logo or hero image not displaying | Confirm the files exist at `static/images/logo.png` and `static/images/hero-product.png` |
+| Product images missing | Broken or missing `ImageURL` values automatically fall back to the Unsplash URLs in `FALLBACK_IMAGES` inside `app.py` |
 
 ---
 
-## Future Enhancements
+## Roadmap
 
-* \[ \] Add partial/fuzzy keyword matching and live autocomplete dropdown on search inputs
-* \[ \] Hash passwords securely with `werkzeug.security` and implement session-based login
-* \[ \] Wire Collaborative Filtering & Hybrid recommendations directly to the signed-in user
-* \[ \] Add persistent shopping cart functionality backed by SQLite
+- [ ] Add fuzzy keyword matching and live autocomplete on search inputs
+- [ ] Hash passwords with `werkzeug.security` and implement session-based login
+- [ ] Connect collaborative and hybrid recommendations to signed-in users
+- [ ] Add a persistent shopping cart backed by SQLite
+- [ ] Add automated tests for the recommendation engine and routes
 
 ---
 
 ## License
 
 This project is open for educational, research, and portfolio use.
+
+---
+
+## Acknowledgements
+
+- **Dot Com Infoway Ltd.** for the internship opportunity and project guidance.
+- **Solamalai College of Engineering** for academic support.
+- The **Walmart product dataset** used for the catalog.
+- Open-source libraries: Flask, scikit-learn, pandas, spaCy, and Bootstrap.
+
+---
+
+<p align="center">
+  Developed by <strong>Raghul A.</strong> during the Python AI internship at <strong>Dot Com Infoway Ltd.</strong>
+</p>
