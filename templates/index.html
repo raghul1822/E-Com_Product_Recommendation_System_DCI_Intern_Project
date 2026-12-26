@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PickPulse — AI Product Recommendation Store</title>
+    <title>PickPulse — Smart Product Discovery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,340 +11,375 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         :root {
-            --bg: #f8fafc;
+            --bg: #f7f8fa;
             --surface: #ffffff;
-            --ink: #0f172a;
-            --slate: #475569;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --primary-blue: #1d4ed8;
-            --primary-orange: #ea580c;
-            --star: #f59e0b;
+            --ink: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --brand-blue: #1565d8;
+            --brand-yellow: #f5b400;
+            --brand-yellow-dark: #e0a300;
+            --dark-btn: #111827;
         }
+        * { box-sizing: border-box; }
         body {
-            background-color: var(--bg);
+            background: var(--bg);
             color: var(--ink);
             font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
+        /* Top Utility Strip */
         .top-strip {
-            background: linear-gradient(90deg, #1d4ed8 0%, #ea580c 100%);
-            color: #ffffff;
-            font-size: 0.76rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            padding: 8px 0;
-            text-align: center;
-            text-transform: uppercase;
+            background: var(--dark-btn);
+            color: #e5e7eb;
+            font-size: 0.75rem;
+            padding: 6px 0;
         }
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
+        /* Main Header */
+        .main-header {
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
             padding: 12px 0;
         }
-        .navbar-brand {
-            font-weight: 800;
-            font-size: 1.22rem;
-            letter-spacing: -0.03em;
-            color: var(--ink) !important;
+        .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--ink) !important;
+            text-decoration: none !important;
+            letter-spacing: -0.02em;
         }
         .brand-logo-img {
-            height: 34px;
+            height: 32px;
             width: auto;
             object-fit: contain;
         }
-        .nav-link {
-            color: var(--slate) !important;
-            font-size: 0.88rem;
-            font-weight: 600;
-            padding: 8px 14px !important;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-        .nav-link:hover, .nav-item.active .nav-link {
-            color: var(--primary-blue) !important;
-            background: #eff6ff;
-        }
-        .btn-blue {
-            background: var(--primary-blue);
-            color: #fff;
-            border: 1px solid var(--primary-blue);
-            border-radius: 8px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            padding: 8px 18px;
-            transition: all 0.2s ease;
-        }
-        .btn-blue:hover {
-            background: #1e40af;
-            color: #fff;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
-        }
-        .btn-ghost {
-            background: transparent;
-            color: var(--ink);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            padding: 8px 16px;
-            transition: all 0.2s ease;
-        }
-        .btn-ghost:hover {
-            border-color: #cbd5e1;
+        .header-search {
+            display: flex;
             background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 520px;
+        }
+        .header-search input {
+            border: none;
+            background: transparent;
+            font-size: 0.88rem;
+            padding: 9px 14px;
+            box-shadow: none !important;
+        }
+        .header-search button {
+            background: var(--brand-blue);
+            color: #fff;
+            border: none;
+            padding: 0 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .header-search button:hover {
+            background: #1254b5;
+        }
+        .header-actions a {
             color: var(--ink);
-        }
-        .hero {
-            background:
-                radial-gradient(circle at 80% 20%, rgba(234, 88, 12, 0.07), transparent 35%),
-                radial-gradient(circle at 15% 80%, rgba(29, 78, 216, 0.07), transparent 40%),
-                var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 72px 0 64px;
-        }
-        .hero-eyebrow {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: #eff6ff;
-            color: var(--primary-blue);
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 5px 12px;
-            border-radius: 999px;
-            margin-bottom: 18px;
         }
-        .hero h1 {
-            font-size: 2.85rem;
-            font-weight: 800;
-            letter-spacing: -0.035em;
-            line-height: 1.15;
-            color: var(--ink);
-            margin-bottom: 16px;
+        .header-actions a:hover {
+            color: var(--brand-blue);
         }
-        .hero p {
-            color: var(--slate);
-            font-size: 1.05rem;
-            line-height: 1.6;
-            max-width: 550px;
-            margin: 0 auto 28px;
+        /* Sub Nav */
+        .sub-nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
         }
-        .trust-metrics {
-            margin-top: 44px;
-            padding-top: 28px;
-            border-top: 1px solid var(--border);
+        .sub-nav a {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #374151;
+            margin-right: 18px;
+            text-decoration: none;
+        }
+        .sub-nav a:hover, .sub-nav a.active {
+            color: var(--brand-blue);
+        }
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(110deg, #1565d8 0%, #1d4ed8 65%, #f5b400 65.2%, #f5b400 100%);
+            border-radius: 14px;
+            padding: 40px 44px;
+            color: #ffffff;
+            margin: 24px 0 32px;
             display: flex;
-            justify-content: center;
-            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 10px 28px rgba(21, 101, 216, 0.16);
         }
-        .metric-card strong {
-            display: block;
-            font-size: 1.3rem;
+        .hero-banner h1 {
+            font-size: 2.15rem;
             font-weight: 800;
-            color: var(--ink);
-            letter-spacing: -0.02em;
-        }
-        .metric-card span {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-        .section-title {
-            font-size: 1.4rem;
-            font-weight: 700;
             letter-spacing: -0.025em;
+            margin: 6px 0 10px;
         }
-        .product-card {
+        .hero-banner p {
+            margin-bottom: 20px;
+            opacity: 0.92;
+            font-size: 0.95rem;
+            max-width: 480px;
+        }
+        .btn-yellow {
+            background: var(--brand-yellow);
+            color: #111827;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 9px 18px;
+            transition: background 0.15s ease;
+        }
+        .btn-yellow:hover {
+            background: var(--brand-yellow-dark);
+            color: #111827;
+        }
+        .hero-stat-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 215px;
+            height: 215px;
+        }
+        .hero-stat-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        /* Section Header */
+        .section-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .section-bar h2 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin: 0;
+        }
+        .section-bar h2 span {
+            color: var(--brand-yellow-dark);
+        }
+        /* Product Cards */
+        .deal-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
+            border-radius: 10px;
+            padding: 14px;
             height: 100%;
             display: flex;
             flex-direction: column;
-            transition: all 0.2s ease;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
         }
-        .product-card:hover {
-            border-color: #cbd5e1;
+        .deal-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
         }
-        .product-img-wrap {
-            background: #f8fafc;
-            height: 215px;
+        .deal-img-box {
+            background: #f9fafb;
+            border-radius: 8px;
+            height: 180px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px;
-            overflow: hidden;
+            padding: 12px;
+            margin-bottom: 12px;
         }
-        .product-img-wrap img {
+        .deal-img-box img {
             max-height: 100%;
             max-width: 100%;
             object-fit: contain;
-            transition: transform 0.25s ease;
         }
-        .product-card:hover .product-img-wrap img {
-            transform: scale(1.04);
-        }
-        .product-body {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .brand-badge {
-            font-size: 0.7rem;
+        .deal-brand {
+            font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: var(--primary-orange);
+            color: var(--brand-blue);
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+        .deal-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.35;
+            min-height: 38px;
             margin-bottom: 6px;
         }
-        .product-title {
-            font-size: 0.92rem;
-            font-weight: 600;
-            line-height: 1.4;
-            color: var(--ink);
-            min-height: 42px;
-            margin-bottom: 10px;
-        }
-        .rating-row {
-            font-size: 0.8rem;
+        .deal-rating {
+            font-size: 0.76rem;
             color: var(--muted);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            margin-bottom: 12px;
         }
-        .star-icon {
-            color: var(--star);
+        .deal-rating i {
+            color: var(--brand-yellow);
         }
-        .price {
-            font-size: 1.05rem;
+        .btn-card-dark {
+            background: var(--dark-btn);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.76rem;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 9px 12px;
+            width: 100%;
+            margin-top: auto;
+            transition: opacity 0.15s ease;
         }
+        .btn-card-dark:hover {
+            color: #ffffff;
+            opacity: 0.88;
+        }
+        /* Dark Footer */
         footer {
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            padding: 48px 0 28px;
-            margin-top: 72px;
-            color: var(--slate);
-            font-size: 0.85rem;
+            background: #0f172a;
+            color: #9ca3af;
+            padding: 36px 0 22px;
+            margin-top: 56px;
+            font-size: 0.84rem;
+        }
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-right: 18px;
+        }
+        footer a:hover {
+            color: var(--brand-yellow);
+        }
+        @media (max-width: 767px) {
+            .hero-banner {
+                background: linear-gradient(135deg, #1565d8 0%, #1d4ed8 100%);
+                padding: 28px 22px;
+                justify-content: center;
+                text-align: center;
+            }
+            .hero-stat-card {
+                width: 180px;
+                height: 180px;
+            }
         }
     </style>
 </head>
 <body>
 
 <div class="top-strip">
-    Welcome to PickPulse — Smart TF-IDF Similarity &amp; Dynamic Trending Recommendations
+    <div class="container d-flex justify-content-between align-items-center">
+        <span>Welcome to PickPulse — AI Product Recommendation Store</span>
+        <span>4,041+ Products Indexed</span>
+    </div>
 </div>
 
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-        <a class="navbar-brand" href="/">
+<header class="main-header sticky-top">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap" style="gap: 14px;">
+        <a href="/" class="brand-wrap">
             <img src="/static/images/logo.png" onerror="this.style.display='none';" alt="PickPulse" class="brand-logo-img">
-            PickPulse
+            <span>PickPulse</span>
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navMain">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMain">
-            <ul class="navbar-nav mx-auto">
-                <li class="nav-item active"><a class="nav-link" href="/">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/products">Catalog</a></li>
-                <li class="nav-item"><a class="nav-link" href="/main">AI Search</a></li>
-            </ul>
-            <div class="d-flex align-items-center" style="gap: 8px;">
-                <a href="#" class="btn btn-ghost btn-sm" data-toggle="modal" data-target="#signinModal">Sign in</a>
-                <a href="#" class="btn btn-blue btn-sm" data-toggle="modal" data-target="#signupModal">Get started</a>
-            </div>
+
+        <form action="/recommendations" method="post" class="header-search">
+            <input type="text" class="form-control" name="prod" placeholder="Search exact product name for AI matches..." required>
+            <input type="hidden" name="nbr" value="8">
+            <button type="submit"><i class="fas fa-search mr-1"></i>Search</button>
+        </form>
+
+        <div class="header-actions d-flex align-items-center" style="gap: 18px;">
+            <a href="/products"><i class="fas fa-th-large"></i> All Products</a>
+            <a href="#" data-toggle="modal" data-target="#signinModal"><i class="far fa-user"></i> Sign In</a>
+            <a href="#" data-toggle="modal" data-target="#signupModal" class="btn btn-yellow py-1 px-3" style="color: #111827;">Sign Up</a>
         </div>
+    </div>
+</header>
+
+<nav class="sub-nav">
+    <div class="container d-flex align-items-center">
+        <a href="/" class="active">Home</a>
+        <a href="/products">All Products</a>
+        <a href="/main">AI Search</a>
     </div>
 </nav>
 
-<section class="hero text-center">
-    <div class="container">
-        <div class="hero-eyebrow"><i class="fas fa-sparkles mr-1"></i> AI-Powered Discovery Engine</div>
-        <h1>Explore products matched<br>to your preferences.</h1>
-        <p>Discover real-time trending items or search any item to instantly find highly relevant recommendations using TF-IDF content similarity.</p>
-        <div class="d-flex justify-content-center flex-wrap" style="gap: 12px;">
-            <a href="/main" class="btn btn-blue"><i class="fas fa-search mr-2"></i>Explore Recommendations</a>
-            <a href="/products" class="btn btn-ghost">Browse Full Catalog <i class="fas fa-arrow-right ml-2"></i></a>
-        </div>
-
-        <div class="trust-metrics">
-            <div class="metric-card">
-                <strong>4,041+</strong>
-                <span>Items Indexed</span>
-            </div>
-            <div class="metric-card">
-                <strong>TF-IDF Vector</strong>
-                <span>Similarity Matching</span>
-            </div>
-            <div class="metric-card">
-                <strong>Live Rotation</strong>
-                <span>Trending Picks</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-{% if signup_message %}
-<div class="container mt-4">
-    <div class="alert alert-success text-center border-0 shadow-sm" style="border-radius: 10px; font-weight: 500;">
-        <i class="fas fa-check-circle mr-2"></i>{{ signup_message }}
-    </div>
-</div>
-{% endif %}
-
-<div class="container mt-5">
-    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap" style="gap: 12px;">
+<div class="container">
+    <div class="hero-banner">
         <div>
-            <h2 class="section-title mb-1">Trending Products</h2>
-            <p class="text-muted small mb-0">Dynamic recommendations based on high user ratings</p>
+            <div class="small font-weight-bold text-uppercase" style="opacity: 0.9; letter-spacing: 0.06em;">TF-IDF Content-Based Engine</div>
+            <h1>FIND SIMILAR<br>PRODUCTS INSTANTLY</h1>
+            <p>Browse rotating top-rated products or search any item to get instant similarity-based recommendations.</p>
+            <a href="/main" class="btn btn-yellow">Start AI Search</a>
         </div>
-        <a href="/products" class="btn btn-ghost btn-sm">View all products <i class="fas fa-chevron-right ml-1"></i></a>
+        <div class="hero-stat-card">
+            <img src="/static/images/hero-product.png" alt="Featured Product">
+        </div>
+    </div>
+
+    {% if signup_message %}
+    <div class="alert alert-success text-center border-0 shadow-sm mb-4" style="border-radius: 8px;">
+        <i class="fas fa-check-circle mr-1"></i> {{ signup_message }}
+    </div>
+    {% endif %}
+
+    <div class="section-bar">
+        <h2>Trending <span>Products</span></h2>
+        <a href="/products" class="btn btn-yellow btn-sm">View All</a>
     </div>
 
     <div class="row">
         {% for index, product in trending_products.iterrows() %}
         <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="product-card">
-                <div class="product-img-wrap">
+            <div class="deal-card">
+                <div class="deal-img-box">
                     <img src="{{ product['DisplayImage'] }}"
                          onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
                          alt="{{ product['Name'] }}">
                 </div>
-                <div class="product-body">
-                    <div class="brand-badge">{{ product['Brand'] or 'Featured' }}</div>
-                    <div class="product-title">{{ truncate(product['Name'], 46) }}</div>
-                    <div class="rating-row">
-                        <i class="fas fa-star star-icon"></i>
-                        <strong class="text-dark">{{ product['Rating'] }}</strong>
-                        <span>({{ product['ReviewCount'] }} reviews)</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top" style="border-color: #f1f5f9 !important;">
-                        <span class="price">${{ product['DisplayPrice'] }}</span>
-                        <button type="button" class="btn btn-ghost btn-sm py-1 px-3" data-toggle="modal" data-target="#productModal{{ index }}">
-                            Details
-                        </button>
-                    </div>
+                <div class="deal-brand">{{ product['Brand'] or 'Featured' }}</div>
+                <div class="deal-title">{{ truncate(product['Name'], 46) }}</div>
+                <div class="deal-rating">
+                    <i class="fas fa-star"></i>
+                    <strong class="text-dark">{{ product['Rating'] }}</strong>
+                    ({{ product['ReviewCount'] }} reviews)
                 </div>
+                <button type="button" class="btn-card-dark" data-toggle="modal" data-target="#productModal{{ index }}">
+                    View Details &nbsp;•&nbsp; ${{ product['DisplayPrice'] }}
+                </button>
             </div>
         </div>
 
+        <!-- Working Product Details Modal -->
         <div class="modal fade" id="productModal{{ index }}" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
                     <div class="modal-header border-bottom">
                         <h6 class="modal-title font-weight-bold mb-0">{{ product['Name'] }}</h6>
                         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
@@ -352,23 +387,25 @@
                     <div class="modal-body p-4">
                         <div class="row align-items-center">
                             <div class="col-md-5 text-center mb-3 mb-md-0">
-                                <div class="p-3 rounded" style="background: #f8fafc;">
-                                    <img src="{{ product['DisplayImage'] }}"
-                                         onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
-                                         class="img-fluid" style="max-height: 190px; object-fit: contain;" alt="{{ product['Name'] }}">
-                                </div>
+                                <img src="{{ product['DisplayImage'] }}"
+                                     onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
+                                     class="img-fluid rounded" style="max-height: 180px; object-fit: contain;" alt="{{ product['Name'] }}">
                             </div>
                             <div class="col-md-7">
-                                <div class="brand-badge mb-2">{{ product['Brand'] or 'Featured' }}</div>
-                                <p class="small text-muted mb-2">Rating: <strong class="text-dark"><i class="fas fa-star star-icon"></i> {{ product['Rating'] }}</strong></p>
-                                <p class="small text-muted mb-3">Reviews: <strong class="text-dark">{{ product['ReviewCount'] }} verified</strong></p>
+                                <div class="deal-brand mb-2">{{ product['Brand'] or 'Featured' }}</div>
+                                <p class="small text-muted mb-2">Rating: <strong class="text-dark"><i class="fas fa-star" style="color: var(--brand-yellow);"></i> {{ product['Rating'] }} / 5</strong></p>
+                                <p class="small text-muted mb-3">Reviews: <strong class="text-dark">{{ product['ReviewCount'] }}</strong></p>
                                 <div class="h4 font-weight-bold mb-0">${{ product['DisplayPrice'] }}</div>
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer border-top bg-light" style="border-radius: 0 0 14px 14px;">
-                        <button type="button" class="btn btn-ghost btn-sm" data-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-blue btn-sm"><i class="fas fa-shopping-bag mr-1"></i>Add to Cart</button>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-light btn-sm" data-dismiss="modal">Close</button>
+                        <form action="/recommendations" method="post" class="m-0">
+                            <input type="hidden" name="prod" value="{{ product['Name'] }}">
+                            <input type="hidden" name="nbr" value="8">
+                            <button type="submit" class="btn btn-yellow btn-sm">Find Similar</button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -380,7 +417,7 @@
 <!-- Sign Up Modal -->
 <div class="modal fade" id="signupModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
             <div class="modal-header border-bottom">
                 <h6 class="modal-title font-weight-bold">Create Account</h6>
                 <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
@@ -399,7 +436,7 @@
                         <label class="small font-weight-bold text-muted">Password</label>
                         <input type="password" class="form-control form-control-sm" name="password" required>
                     </div>
-                    <button type="submit" class="btn btn-blue btn-sm btn-block mt-3">Create account</button>
+                    <button type="submit" class="btn-card-dark py-2 mt-2">Sign Up</button>
                 </form>
             </div>
         </div>
@@ -409,9 +446,9 @@
 <!-- Sign In Modal -->
 <div class="modal fade" id="signinModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
             <div class="modal-header border-bottom">
-                <h6 class="modal-title font-weight-bold">Sign In</h6>
+                <h6 class="modal-title font-weight-bold">Welcome Back</h6>
                 <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
             </div>
             <div class="modal-body p-4">
@@ -424,7 +461,7 @@
                         <label class="small font-weight-bold text-muted">Password</label>
                         <input type="password" class="form-control form-control-sm" name="signinPassword" required>
                     </div>
-                    <button type="submit" class="btn btn-blue btn-sm btn-block mt-3">Sign in</button>
+                    <button type="submit" class="btn-card-dark py-2 mt-2">Login</button>
                 </form>
             </div>
         </div>
@@ -432,29 +469,14 @@
 </div>
 
 <footer>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-5 mb-4 mb-md-0">
-                <div class="d-flex align-items-center mb-2" style="gap: 10px;">
-                    <img src="/static/images/logo.png" onerror="this.style.display='none';" alt="PickPulse" class="brand-logo-img">
-                    <strong style="color: var(--ink); font-size: 1.15rem; letter-spacing: -0.02em;">PickPulse</strong>
-                </div>
-                <p class="text-muted small mb-0" style="max-width: 320px;">AI-powered product recommendations using Python, Flask, scikit-learn TF-IDF vectorization, and cosine similarity.</p>
-            </div>
-            <div class="col-md-3 col-6">
-                <h6 class="small font-weight-bold text-uppercase text-dark mb-3">Explore</h6>
-                <a href="/">Home</a>
-                <a href="/products">All Products</a>
-                <a href="/main">AI Search</a>
-            </div>
-            <div class="col-md-4 col-6">
-                <h6 class="small font-weight-bold text-uppercase text-dark mb-3">Account</h6>
-                <a href="#" data-toggle="modal" data-target="#signinModal">Sign in</a>
-                <a href="#" data-toggle="modal" data-target="#signupModal">Create account</a>
-            </div>
+    <div class="container d-flex justify-content-between align-items-center flex-wrap" style="gap: 12px;">
+        <div>
+            <strong class="text-white">PickPulse</strong> — AI Product Recommendation System
         </div>
-        <div class="border-top mt-4 pt-3 text-center small text-muted">
-            © 2026 PickPulse — E-Commerce Recommendation System
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">All Products</a>
+            <a href="/main">AI Search</a>
         </div>
     </div>
 </footer>

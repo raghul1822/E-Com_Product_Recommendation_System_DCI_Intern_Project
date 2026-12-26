@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discover Products — PickPulse</title>
+    <title>Catalog &amp; AI Search — PickPulse</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,18 +11,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         :root {
-            --bg: #f8fafc;
+            --bg: #f7f8fa;
             --surface: #ffffff;
-            --ink: #0f172a;
-            --slate: #475569;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --primary-blue: #1d4ed8;
-            --primary-orange: #ea580c;
-            --star: #f59e0b;
+            --ink: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --brand-blue: #1565d8;
+            --brand-yellow: #f5b400;
+            --brand-yellow-dark: #e0a300;
+            --dark-btn: #111827;
         }
+        * { box-sizing: border-box; }
         body {
-            background-color: var(--bg);
+            background: var(--bg);
             color: var(--ink);
             font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
@@ -30,250 +31,267 @@
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
         }
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
+        .top-strip {
+            background: var(--dark-btn);
+            color: #e5e7eb;
+            font-size: 0.75rem;
+            padding: 6px 0;
+        }
+        .main-header {
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
             padding: 12px 0;
         }
-        .navbar-brand {
-            font-weight: 800;
-            font-size: 1.22rem;
-            letter-spacing: -0.03em;
-            color: var(--ink) !important;
+        .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--ink) !important;
+            text-decoration: none !important;
         }
         .brand-logo-img {
-            height: 34px;
+            height: 32px;
             width: auto;
             object-fit: contain;
         }
-        .btn-blue {
-            background: var(--primary-blue);
-            color: #fff;
-            border: 1px solid var(--primary-blue);
-            border-radius: 8px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            padding: 8px 18px;
-            transition: all 0.2s ease;
-        }
-        .btn-blue:hover {
-            background: #1e40af;
-            color: #fff;
-            transform: translateY(-1px);
-        }
-        .btn-ghost {
-            background: transparent;
-            color: var(--ink);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            padding: 8px 16px;
-            transition: all 0.2s ease;
-        }
-        .btn-ghost:hover {
-            border-color: #cbd5e1;
-            background: #f1f5f9;
-            color: var(--ink);
-        }
-        .search-header {
-            background:
-                radial-gradient(circle at 80% 30%, rgba(234, 88, 12, 0.06), transparent 35%),
-                var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 56px 0;
-            margin-bottom: 40px;
-        }
-        .search-shell {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 6px;
-            max-width: 740px;
-            margin: 0 auto;
+        .header-search {
             display: flex;
-            gap: 8px;
-            box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 560px;
         }
-        .search-shell input {
+        .header-search input[type="text"] {
             border: none;
-            box-shadow: none !important;
-            font-size: 0.92rem;
             background: transparent;
+            font-size: 0.88rem;
+            padding: 9px 14px;
+            box-shadow: none !important;
         }
-        .search-shell .divider {
-            width: 1px;
-            background: var(--border);
-            margin: 6px 0;
+        .header-search input[type="number"] {
+            border: none;
+            border-left: 1px solid #cbd5e1;
+            background: transparent;
+            width: 68px;
+            text-align: center;
+            font-size: 0.85rem;
+            box-shadow: none !important;
         }
-        .section-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
+        .header-search button {
+            background: var(--brand-blue);
+            color: #fff;
+            border: none;
+            padding: 0 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
         }
-        .product-card {
+        .sub-nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+            margin-bottom: 24px;
+        }
+        .sub-nav a {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #374151;
+            margin-right: 18px;
+            text-decoration: none;
+        }
+        .sub-nav a:hover, .sub-nav a.active {
+            color: var(--brand-blue);
+        }
+        .section-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .section-bar h2 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            margin: 0;
+        }
+        .deal-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
+            border-radius: 10px;
+            padding: 14px;
             height: 100%;
             display: flex;
             flex-direction: column;
-            transition: all 0.2s ease;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
         }
-        .product-card:hover {
-            border-color: #cbd5e1;
+        .deal-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
         }
-        .product-img-wrap {
-            background: #f8fafc;
-            height: 215px;
+        .deal-img-box {
+            background: #f9fafb;
+            border-radius: 8px;
+            height: 180px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px;
-            overflow: hidden;
+            padding: 12px;
+            margin-bottom: 12px;
         }
-        .product-img-wrap img {
+        .deal-img-box img {
             max-height: 100%;
             max-width: 100%;
             object-fit: contain;
-            transition: transform 0.25s ease;
         }
-        .product-card:hover .product-img-wrap img {
-            transform: scale(1.04);
-        }
-        .product-body {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .brand-badge {
-            font-size: 0.7rem;
+        .deal-brand {
+            font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: var(--primary-orange);
+            color: var(--brand-blue);
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+        .deal-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.35;
+            min-height: 38px;
             margin-bottom: 6px;
         }
-        .product-title {
-            font-size: 0.92rem;
-            font-weight: 600;
-            line-height: 1.4;
-            color: var(--ink);
-            min-height: 42px;
-            margin-bottom: 10px;
-        }
-        .rating-row {
-            font-size: 0.8rem;
+        .deal-rating {
+            font-size: 0.76rem;
             color: var(--muted);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            margin-bottom: 12px;
         }
-        .star-icon {
-            color: var(--star);
+        .deal-rating i {
+            color: var(--brand-yellow);
         }
-        .price {
-            font-size: 1.05rem;
+        .btn-card-dark {
+            background: var(--dark-btn);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.76rem;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 9px 12px;
+            width: 100%;
+            margin-top: auto;
+        }
+        .btn-card-dark:hover {
+            color: #ffffff;
+            opacity: 0.88;
+        }
+        .btn-yellow {
+            background: var(--brand-yellow);
+            color: #111827;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 8px 18px;
+        }
+        .btn-yellow:hover {
+            background: var(--brand-yellow-dark);
+            color: #111827;
         }
         footer {
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            padding: 24px 0;
+            background: #0f172a;
+            color: #9ca3af;
+            padding: 28px 0;
             margin-top: auto;
-            color: var(--muted);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
+        }
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-right: 18px;
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-        <a class="navbar-brand" href="/">
+<div class="top-strip">
+    <div class="container d-flex justify-content-between align-items-center">
+        <span>PickPulse — Content-Based AI Search</span>
+        <span>4,041+ Products Indexed</span>
+    </div>
+</div>
+
+<header class="main-header sticky-top">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap" style="gap: 14px;">
+        <a href="/" class="brand-wrap">
             <img src="/static/images/logo.png" onerror="this.style.display='none';" alt="PickPulse" class="brand-logo-img">
-            PickPulse
+            <span>PickPulse</span>
         </a>
-        <div class="ml-auto d-flex align-items-center" style="gap: 8px;">
-            <a href="/products" class="btn btn-ghost btn-sm"><i class="fas fa-th-large mr-1"></i>Catalog</a>
-            <a href="/" class="btn btn-ghost btn-sm"><i class="fas fa-home mr-1"></i>Home</a>
+
+        <form action="/recommendations" method="post" class="header-search">
+            <input type="text" class="form-control" name="prod" placeholder="Search exact product name..." required>
+            <input type="number" name="nbr" value="8" min="1" max="20" title="Number of results">
+            <button type="submit"><i class="fas fa-search mr-1"></i>Search</button>
+        </form>
+
+        <div>
+            <a href="/products" class="btn btn-light btn-sm font-weight-bold mr-1">All Products</a>
+            <a href="/" class="btn btn-yellow btn-sm">Home</a>
         </div>
+    </div>
+</header>
+
+<nav class="sub-nav">
+    <div class="container d-flex align-items-center">
+        <a href="/">Home</a>
+        <a href="/products" class="{% if is_all_products %}active{% endif %}">All Products</a>
+        <a href="/main" class="{% if not is_all_products %}active{% endif %}">AI Search</a>
     </div>
 </nav>
 
-<section class="search-header text-center">
-    <div class="container">
-        <h2 class="font-weight-bold mb-2" style="letter-spacing: -0.03em;">
-            {% if is_all_products %}Product Catalog{% else %}Find Similar Products{% endif %}
-        </h2>
-        <p class="text-muted mb-4" style="font-size: 0.96rem;">
-            {% if is_all_products %}Browse every indexed item in the PickPulse store{% else %}Enter a product name to generate content-based recommendations{% endif %}
-        </p>
-        <form action="/recommendations" method="post" class="search-shell">
-            <input type="text" class="form-control ml-2" name="prod" placeholder="e.g. OPI Infinite Shine, Nail Lacquer Nail Polish, Bubble Bath" required>
-            <div class="divider"></div>
-            <input type="number" class="form-control text-center" name="nbr" value="8" min="1" max="20" style="max-width: 72px;" title="Number of recommendations">
-            <button class="btn btn-blue px-4" type="submit"><i class="fas fa-search mr-1"></i>Search</button>
-        </form>
-    </div>
-</section>
-
 <div class="container mb-5">
     {% if message %}
-    <div class="alert alert-light border shadow-sm text-center small mb-4" style="border-radius: 10px;">
-        <i class="fas fa-info-circle mr-1 text-muted"></i>{{ message }}
+    <div class="alert alert-warning border-0 shadow-sm text-center small mb-4" style="border-radius: 8px;">
+        <i class="fas fa-info-circle mr-1"></i> {{ message }}
     </div>
     {% endif %}
 
     {% if not content_based_rec.empty %}
-    <div class="d-flex justify-content-between align-items-baseline mb-4">
-        <h4 class="section-title mb-0">
-            {% if is_all_products %}All Products{% else %}Recommended for you{% endif %}
-        </h4>
+    <div class="section-bar">
+        <h2>{% if is_all_products %}All Products Catalog{% else %}Recommended Products{% endif %}</h2>
         {% if is_all_products %}
-        <span class="small text-muted">Page {{ page }} of {{ total_pages }} · {{ total_products }} total</span>
+        <span class="small font-weight-bold text-muted">Page {{ page }} of {{ total_pages }} ({{ total_products }} items)</span>
         {% endif %}
     </div>
 
     <div class="row">
         {% for index, product in content_based_rec.iterrows() %}
         <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="product-card">
-                <div class="product-img-wrap">
+            <div class="deal-card">
+                <div class="deal-img-box">
                     <img src="{{ product['DisplayImage'] }}"
                          onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
                          alt="{{ product['Name'] }}">
                 </div>
-                <div class="product-body">
-                    <div class="brand-badge">{{ product['Brand'] or 'Featured' }}</div>
-                    <div class="product-title">{{ truncate(product['Name'], 46) }}</div>
-                    <div class="rating-row">
-                        <i class="fas fa-star star-icon"></i>
-                        <strong class="text-dark">{{ product['Rating'] }}</strong>
-                        <span>({{ product['ReviewCount'] }} reviews)</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top" style="border-color: #f1f5f9 !important;">
-                        <span class="price">${{ product['DisplayPrice'] }}</span>
-                        <button type="button" class="btn btn-ghost btn-sm py-1 px-3" data-toggle="modal" data-target="#productModal{{ index }}">
-                            Details
-                        </button>
-                    </div>
+                <div class="deal-brand">{{ product['Brand'] or 'Featured' }}</div>
+                <div class="deal-title">{{ truncate(product['Name'], 46) }}</div>
+                <div class="deal-rating">
+                    <i class="fas fa-star"></i>
+                    <strong class="text-dark">{{ product['Rating'] }}</strong>
+                    ({{ product['ReviewCount'] }} reviews)
                 </div>
+                <button type="button" class="btn-card-dark" data-toggle="modal" data-target="#productModal{{ index }}">
+                    View Details &nbsp;•&nbsp; ${{ product['DisplayPrice'] }}
+                </button>
             </div>
         </div>
 
         <div class="modal fade" id="productModal{{ index }}" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 12px;">
                     <div class="modal-header border-bottom">
                         <h6 class="modal-title font-weight-bold mb-0">{{ product['Name'] }}</h6>
                         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
@@ -281,23 +299,25 @@
                     <div class="modal-body p-4">
                         <div class="row align-items-center">
                             <div class="col-md-5 text-center mb-3 mb-md-0">
-                                <div class="p-3 rounded" style="background: #f8fafc;">
-                                    <img src="{{ product['DisplayImage'] }}"
-                                         onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
-                                         class="img-fluid" style="max-height: 190px; object-fit: contain;" alt="{{ product['Name'] }}">
-                                </div>
+                                <img src="{{ product['DisplayImage'] }}"
+                                     onerror="this.onerror=null; this.src='{{ fallback_images[index % (fallback_images|length)] }}';"
+                                     class="img-fluid rounded" style="max-height: 180px; object-fit: contain;" alt="{{ product['Name'] }}">
                             </div>
                             <div class="col-md-7">
-                                <div class="brand-badge mb-2">{{ product['Brand'] or 'Featured' }}</div>
-                                <p class="small text-muted mb-2">Rating: <strong class="text-dark"><i class="fas fa-star star-icon"></i> {{ product['Rating'] }}</strong></p>
-                                <p class="small text-muted mb-3">Reviews: <strong class="text-dark">{{ product['ReviewCount'] }} verified</strong></p>
+                                <div class="deal-brand mb-2">{{ product['Brand'] or 'Featured' }}</div>
+                                <p class="small text-muted mb-2">Rating: <strong class="text-dark"><i class="fas fa-star" style="color: var(--brand-yellow);"></i> {{ product['Rating'] }} / 5</strong></p>
+                                <p class="small text-muted mb-3">Reviews: <strong class="text-dark">{{ product['ReviewCount'] }}</strong></p>
                                 <div class="h4 font-weight-bold mb-0">${{ product['DisplayPrice'] }}</div>
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer border-top bg-light" style="border-radius: 0 0 14px 14px;">
-                        <button type="button" class="btn btn-ghost btn-sm" data-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-blue btn-sm"><i class="fas fa-shopping-bag mr-1"></i>Add to Cart</button>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-light btn-sm" data-dismiss="modal">Close</button>
+                        <form action="/recommendations" method="post" class="m-0">
+                            <input type="hidden" name="prod" value="{{ product['Name'] }}">
+                            <input type="hidden" name="nbr" value="8">
+                            <button type="submit" class="btn btn-yellow btn-sm">Find Similar</button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -308,13 +328,37 @@
     {% if is_all_products and total_pages > 1 %}
     <nav class="mt-4 d-flex justify-content-center align-items-center" style="gap: 16px;" aria-label="Product pages">
         {% if page > 1 %}
-            <a href="/products?page={{ page - 1 }}" class="btn btn-ghost btn-sm"><i class="fas fa-chevron-left mr-1"></i> Previous</a>
+            <a href="/products?page={{ page - 1 }}" class="btn btn-light btn-sm font-weight-bold border"><i class="fas fa-chevron-left mr-1"></i> Previous</a>
         {% endif %}
         <span class="small font-weight-bold text-muted">
-            Page {{ page }} of {{ total_pages }} ({{ total_products }} products)
+            Page {{ page }} of {{ total_pages }}
         </span>
         {% if page < total_pages %}
-            <a href="/products?page={{ page + 1 }}" class="btn btn-blue btn-sm">Next <i class="fas fa-chevron-right ml-1"></i></a>
+            <a href="/products?page={{ page + 1 }}" class="btn btn-yellow btn-sm">Next <i class="fas fa-chevron-right ml-1"></i></a>
         {% endif %}
     </nav>
     {% endif %}
+    {% else %}
+    <div class="text-center py-5 text-muted">
+        <i class="fas fa-search fa-2x mb-3" style="opacity: 0.4;"></i>
+        <p class="mb-0">Type an exact product name in the search bar above to get similar product recommendations.</p>
+    </div>
+    {% endif %}
+</div>
+
+<footer>
+    <div class="container d-flex justify-content-between align-items-center flex-wrap" style="gap: 12px;">
+        <div><strong class="text-white">PickPulse</strong> — AI Product Recommendation System</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">All Products</a>
+            <a href="/main">AI Search</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

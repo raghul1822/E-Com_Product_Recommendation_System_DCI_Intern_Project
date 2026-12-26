@@ -169,6 +169,7 @@ def all_products():
     )
 
 
+
 @app.route("/signup", methods=["POST", "GET"])
 def signup():
     if request.method == "POST":
